@@ -5,10 +5,10 @@
 <p align="center">
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.0-orange?style=flat-square" alt="Swift 6.0"></a>
   <a href="Package.swift"><img src="https://img.shields.io/badge/Platforms-iOS%2015%2B%20%7C%20macOS%2013%2B-yellowgreen?style=flat-square" alt="Platforms: iOS 15+ and macOS 13+"></a>
-  <a href="Package.swift"><img src="https://img.shields.io/badge/SwiftPM-0.3.3-orange?style=flat-square" alt="SwiftPM 0.3.3"></a>
+  <a href="Package.swift"><img src="https://img.shields.io/badge/SwiftPM-0.3.4-orange?style=flat-square" alt="SwiftPM 0.3.4"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/arvidn/libtorrent"><img src="https://img.shields.io/badge/libtorrent-v2.1.2-informational?style=flat-square" alt="libtorrent v2.1.2"></a>
-  <a href="https://github.com/krzyzanowskim/OpenSSL"><img src="https://img.shields.io/badge/OpenSSL-3.6.5000-lightgrey?style=flat-square" alt="OpenSSL 3.6.5000"></a>
+  <a href="https://github.com/arvidn/libtorrent/releases/tag/v2.1.3"><img src="https://img.shields.io/badge/build%20libtorrent-v2.1.3-informational?style=flat-square" alt="原生构建使用 libtorrent v2.1.3"></a>
+  <a href="https://github.com/krzyzanowskim/OpenSSL/releases/tag/4.1.1000"><img src="https://img.shields.io/badge/build%20OpenSSL-4.1.1000-lightgrey?style=flat-square" alt="原生构建使用 OpenSSL-Universal 4.1.1000"></a>
 </p>
 
 [English](README.md)
@@ -19,7 +19,7 @@
 ## 这个仓库能给你什么
 
 - 一个对外的 SwiftPM 产品：`LibtorrentApple`
-- 一个稳定桥接 target，底层使用版本化内部二进制 target，当前为 `LibtorrentAppleBinary_0_3_3`
+- 一个稳定桥接 target，底层使用版本化内部二进制 target，当前为 `LibtorrentAppleBinary_0_3_4`
 - `iOS 真机`、`iOS 模拟器`、`macOS` 三套产物
 - 一套可以产出 GitHub Release 二进制包的自动化脚本
 - 一套已经覆盖 `iTorrent`、`anitorrent` 这类项目 BT 核心能力的 Swift API
@@ -29,7 +29,7 @@
 添加包依赖：
 
 ```swift
-.package(url: "https://github.com/clOudbb/libtorrent-apple.git", from: "0.3.3")
+.package(url: "https://github.com/clOudbb/libtorrent-apple.git", from: "0.3.4")
 ```
 
 导入模块：
@@ -315,7 +315,7 @@ print(try await restoredHandle.status().name)
 - `libtorrent-apple` 现在只支持 `OpenSSL` 这一条 HTTPS tracker backend。
 - 运行时可通过 `LibtorrentApple.backendInfo.supportsHTTPSTrackers` 确认能力位。
 - 回归测试已覆盖 `https://.../announce` tracker URL 不再落入 `unsupported_url_protocol`。
-- release 构建默认会同步并固定 `https://github.com/krzyzanowskim/OpenSSL.git` 的 `OpenSSL-Universal` 产物，当前为 `3.6.5000`（OpenSSL 核心 `3.6.5`）。
+- release 构建默认会同步并固定 `https://github.com/krzyzanowskim/OpenSSL.git` 的 `OpenSSL-Universal` 产物，当前为 `4.1.1000`（OpenSSL 核心 `4.1.1`）。
 - 本地 release 构建仍支持显式传入 `OPENSSL_*` 路径；若未显式传入，也会继续尝试本地 `OpenSSL-Universal` checkout 或 SwiftPM cache。
 
 ## libtorrent 2.1 与 WebTorrent
@@ -333,20 +333,20 @@ WebTorrent 已关闭，但标准 BitTorrent 能力不受影响：TCP、uTP、DHT
 当前公开包信息：
 
 - 仓库：`https://github.com/clOudbb/libtorrent-apple.git`
-- 最新公开包版本：`0.3.3`
-- 当前二进制产物：`https://github.com/clOudbb/libtorrent-apple/releases/download/v0.3.3/LibtorrentAppleBinary-0.3.3.zip`
-- 当前 binary module 身份：`LibtorrentAppleBinary_0_3_3`
+- 最新公开包版本：`0.3.4`
+- 当前二进制产物：`https://github.com/clOudbb/libtorrent-apple/releases/download/v0.3.4/LibtorrentAppleBinary-0.3.4.zip`
+- 当前 binary module 身份：`LibtorrentAppleBinary_0_3_4`
 
 仓库原生构建默认版本，由 `scripts/versions.env` 固定：
 
-- 仓库构建默认使用的 libtorrent upstream：`v2.1.2`
-- 仓库构建默认使用的 OpenSSL upstream：`3.6.5000`（OpenSSL 核心 `3.6.5`）
+- 仓库构建默认使用的 libtorrent upstream：`v2.1.3`
+- 仓库构建默认使用的 OpenSSL upstream：`4.1.1000`（OpenSSL 核心 `4.1.1`）
 - 仓库构建默认使用的 Boost 头文件：`1.92.0`
 
-`0.3.3` 产物包含 OpenSSL-Universal `3.6.5000`（OpenSSL 核心 `3.6.5`）和 Boost 头文件 `1.92.0`。
+`0.3.4` 产物包含 libtorrent `2.1.3`、OpenSSL-Universal `4.1.1000`（OpenSSL 核心 `4.1.1`）和 Boost 头文件 `1.92.0`。
 
 - 每个 release tag 都会提交一份自包含的 `Package.swift`，其中直接写死 binary target 名、URL 和 checksum。
-- 公开包始终通过稳定名字的 `LibtorrentAppleBridge` 内部桥接层访问底层二进制，而每个 release 都拥有独立的版本化 binary module 身份，例如 `LibtorrentAppleBinary_0_3_3`。
+- 公开包始终通过稳定名字的 `LibtorrentAppleBridge` 内部桥接层访问底层二进制，而每个 release 都拥有独立的版本化 binary module 身份，例如 `LibtorrentAppleBinary_0_3_4`。
 - `PackageSupport/BinaryArtifact.env` 只保留给维护者脚本使用，不再参与下游 SwiftPM 解析。
 
 仅供维护者使用的验证路径：
@@ -360,7 +360,7 @@ WebTorrent 已关闭，但标准 BitTorrent 能力不受影响：TCP、uTP、DHT
 ./scripts/validate-dev-package.sh source
 ```
 
-构建 Apple 平台产物：
+使用仓库当前的依赖构建并测试新的 XCFramework：
 
 ```bash
 ./scripts/sync-libtorrent.sh
@@ -368,9 +368,10 @@ WebTorrent 已关闭，但标准 BitTorrent 能力不受影响：TCP、uTP、DHT
 ./scripts/build-apple-libs.sh
 ./scripts/smoke-test-macos-framework.sh
 ./scripts/make-xcframework.sh dev
+FRAMEWORK_NAME=LibtorrentAppleBinary ./scripts/validate-dev-package.sh local-binary
 ```
 
-验证 local-binary dev package：
+验证发布元数据指定的版本化 XCFramework：
 
 ```bash
 ./scripts/validate-dev-package.sh local-binary
@@ -387,16 +388,16 @@ WebTorrent 已关闭，但标准 BitTorrent 能力不受影响：TCP、uTP、DHT
 ```bash
 ./scripts/validate-version-switch.sh \
   --repo-url https://github.com/clOudbb/libtorrent-apple.git \
-  --version-a 0.3.2 \
-  --version-b 0.3.3
+  --version-a 0.3.3 \
+  --version-b 0.3.4
 ```
 
 用当前工作区做一次完整的本地自验：
 
 ```bash
 ./scripts/self-verify-version-switch.sh \
-  --version-a 0.3.3 \
-  --version-b 0.3.4-alpha.1
+  --version-a 0.3.4 \
+  --version-b 0.3.5-alpha.1
 ```
 
 本地自验会把临时验证 tag 改写成 `binaryTarget(path:)`。
@@ -440,15 +441,15 @@ OPENSSL_REF=latest ./scripts/sync-openssl.sh
 如果你想临时指定某个版本：
 
 ```bash
-LIBTORRENT_REF=v2.1.2 ./scripts/release.sh 0.3.4-alpha.1
-OPENSSL_REF=3.6.5000 ./scripts/release.sh 0.3.4-alpha.1
-BOOST_VERSION=1.92.0 ./scripts/release.sh 0.3.4-alpha.1
+LIBTORRENT_REF=v2.1.3 ./scripts/release.sh 0.3.5-alpha.1
+OPENSSL_REF=4.1.1000 ./scripts/release.sh 0.3.5-alpha.1
+BOOST_VERSION=1.92.0 ./scripts/release.sh 0.3.5-alpha.1
 ```
 
 如果你想在一次 release 构建里同时追 libtorrent 和 OpenSSL 的最新版本：
 
 ```bash
-LIBTORRENT_REF=latest OPENSSL_REF=latest ./scripts/release.sh 0.3.4-alpha.1
+LIBTORRENT_REF=latest OPENSSL_REF=latest ./scripts/release.sh 0.3.5-alpha.1
 ```
 
 ## Release 与 SwiftPM 的关系

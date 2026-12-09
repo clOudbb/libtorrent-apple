@@ -2,9 +2,9 @@
 
 import PackageDescription
 
-let binaryTargetName = "LibtorrentAppleBinary_0_3_3"
-let binaryTargetURL = "https://github.com/clOudbb/libtorrent-apple/releases/download/v0.3.3/LibtorrentAppleBinary-0.3.3.zip"
-let binaryTargetChecksum = "86f86e8d80c72711235ba3f14f9b321bc1844115a34e5d0bfa97d2440e4d534c"
+let binaryTargetName = "LibtorrentAppleBinary_0_3_4"
+let binaryTargetURL = "https://github.com/clOudbb/libtorrent-apple/releases/download/v0.3.4/LibtorrentAppleBinary-0.3.4.zip"
+let binaryTargetChecksum = "c8f6686076ede547b254913ebdcd4a432cd3703343a60187f0d483950ea3eb9a"
 
 let package = Package(
     name: "libtorrent-apple",

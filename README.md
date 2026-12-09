@@ -5,10 +5,10 @@
 <p align="center">
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-6.0-orange?style=flat-square" alt="Swift 6.0"></a>
   <a href="Package.swift"><img src="https://img.shields.io/badge/Platforms-iOS%2015%2B%20%7C%20macOS%2013%2B-yellowgreen?style=flat-square" alt="Platforms: iOS 15+ and macOS 13+"></a>
-  <a href="Package.swift"><img src="https://img.shields.io/badge/SwiftPM-0.3.3-orange?style=flat-square" alt="SwiftPM 0.3.3"></a>
+  <a href="Package.swift"><img src="https://img.shields.io/badge/SwiftPM-0.3.4-orange?style=flat-square" alt="SwiftPM 0.3.4"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/arvidn/libtorrent"><img src="https://img.shields.io/badge/libtorrent-v2.1.2-informational?style=flat-square" alt="libtorrent v2.1.2"></a>
-  <a href="https://github.com/krzyzanowskim/OpenSSL"><img src="https://img.shields.io/badge/OpenSSL-3.6.5000-lightgrey?style=flat-square" alt="OpenSSL 3.6.5000"></a>
+  <a href="https://github.com/arvidn/libtorrent/releases/tag/v2.1.3"><img src="https://img.shields.io/badge/build%20libtorrent-v2.1.3-informational?style=flat-square" alt="Native build uses libtorrent v2.1.3"></a>
+  <a href="https://github.com/krzyzanowskim/OpenSSL/releases/tag/4.1.1000"><img src="https://img.shields.io/badge/build%20OpenSSL-4.1.1000-lightgrey?style=flat-square" alt="Native build uses OpenSSL-Universal 4.1.1000"></a>
 </p>
 
 [中文说明](README.zh-CN.md)
@@ -19,7 +19,7 @@ It packages a real multi-platform `XCFramework`, exposes a Swift-first API, and 
 ## What This Repo Gives You
 
 - A public SwiftPM product: `LibtorrentApple`
-- A stable bridge target over a versioned internal binary target, currently `LibtorrentAppleBinary_0_3_3`
+- A stable bridge target over a versioned internal binary target, currently `LibtorrentAppleBinary_0_3_4`
 - Apple builds for `iOS device`, `iOS simulator`, and `macOS`
 - A release pipeline that produces a GitHub Release-hosted `XCFramework` zip for SwiftPM
 - A Swift API that already covers the core BitTorrent engine workflows used by projects like `iTorrent` and `anitorrent`
@@ -29,7 +29,7 @@ It packages a real multi-platform `XCFramework`, exposes a Swift-first API, and 
 Add the package:
 
 ```swift
-.package(url: "https://github.com/clOudbb/libtorrent-apple.git", from: "0.3.3")
+.package(url: "https://github.com/clOudbb/libtorrent-apple.git", from: "0.3.4")
 ```
 
 Then import:
@@ -315,7 +315,7 @@ This version already includes:
 - `libtorrent-apple` supports only the `OpenSSL` HTTPS tracker backend.
 - Check `LibtorrentApple.backendInfo.supportsHTTPSTrackers` to confirm capability at runtime.
 - Regression tests cover the `unsupported_url_protocol` failure mode for `https://.../announce` tracker URLs.
-- Release builds sync and pin `OpenSSL-Universal` from `https://github.com/krzyzanowskim/OpenSSL.git` by default, currently `3.6.5000` (OpenSSL core `3.6.5`).
+- Release builds sync and pin `OpenSSL-Universal` from `https://github.com/krzyzanowskim/OpenSSL.git` by default, currently `4.1.1000` (OpenSSL core `4.1.1`).
 - Local release builds still support explicit `OPENSSL_*` paths and fall back to a local `OpenSSL-Universal` checkout or SwiftPM cache when needed.
 
 ## libtorrent 2.1 and WebTorrent
@@ -333,20 +333,20 @@ The public SwiftPM package is `remote-binary-only`.
 Current public package metadata:
 
 - Repository: `https://github.com/clOudbb/libtorrent-apple.git`
-- Latest published package version: `0.3.3`
-- Current binary artifact: `https://github.com/clOudbb/libtorrent-apple/releases/download/v0.3.3/LibtorrentAppleBinary-0.3.3.zip`
-- Current binary module identity: `LibtorrentAppleBinary_0_3_3`
+- Latest published package version: `0.3.4`
+- Current binary artifact: `https://github.com/clOudbb/libtorrent-apple/releases/download/v0.3.4/LibtorrentAppleBinary-0.3.4.zip`
+- Current binary module identity: `LibtorrentAppleBinary_0_3_4`
 
 Repository native build defaults, pinned in `scripts/versions.env`:
 
-- Repository build default for libtorrent: `v2.1.2`
-- Repository build default for OpenSSL: `3.6.5000` (OpenSSL core `3.6.5`)
+- Repository build default for libtorrent: `v2.1.3`
+- Repository build default for OpenSSL: `4.1.1000` (OpenSSL core `4.1.1`)
 - Repository build default for Boost headers: `1.92.0`
 
-The `0.3.3` artifact includes OpenSSL-Universal `3.6.5000` (OpenSSL core `3.6.5`) and Boost headers `1.92.0`.
+The `0.3.4` artifact includes libtorrent `2.1.3`, OpenSSL-Universal `4.1.1000` (OpenSSL core `4.1.1`) and Boost headers `1.92.0`.
 
 - Each release tag commits a self-contained `Package.swift` with a literal binary target name, URL, and checksum.
-- The public package always builds through the stable internal bridge target `LibtorrentAppleBridge`, while each release gets its own versioned binary module identity such as `LibtorrentAppleBinary_0_3_3`.
+- The public package always builds through the stable internal bridge target `LibtorrentAppleBridge`, while each release gets its own versioned binary module identity such as `LibtorrentAppleBinary_0_3_4`.
 - `PackageSupport/BinaryArtifact.env` is retained only as internal maintainer metadata; downstream SwiftPM consumers do not read it.
 
 Maintainer-only validation paths:
@@ -360,7 +360,7 @@ Validate source dev package:
 ./scripts/validate-dev-package.sh source
 ```
 
-Validate local binary dev package:
+Validate the versioned XCFramework selected by the release metadata:
 
 ```bash
 ./scripts/validate-dev-package.sh local-binary
@@ -377,22 +377,22 @@ Validate tag switching in one shared cache directory:
 ```bash
 ./scripts/validate-version-switch.sh \
   --repo-url https://github.com/clOudbb/libtorrent-apple.git \
-  --version-a 0.3.2 \
-  --version-b 0.3.3
+  --version-a 0.3.3 \
+  --version-b 0.3.4
 ```
 
 Run a full local self-verification using the current working tree plus a synthetic next release:
 
 ```bash
 ./scripts/self-verify-version-switch.sh \
-  --version-a 0.3.3 \
-  --version-b 0.3.4-alpha.1
+  --version-a 0.3.4 \
+  --version-b 0.3.5-alpha.1
 ```
 
 Local self-verification rewrites the temporary validation tags to use `binaryTarget(path:)`.
 SwiftPM only accepts `https` for URL-based binary targets, so local tag-switch regression uses the same versioned XCFramework identity but avoids fake HTTP endpoints.
 
-Build the Apple frameworks:
+Build and test a new XCFramework with the repository's current dependencies:
 
 ```bash
 ./scripts/sync-libtorrent.sh
@@ -400,6 +400,7 @@ Build the Apple frameworks:
 ./scripts/build-apple-libs.sh
 ./scripts/smoke-test-macos-framework.sh
 ./scripts/make-xcframework.sh dev
+FRAMEWORK_NAME=LibtorrentAppleBinary ./scripts/validate-dev-package.sh local-binary
 ```
 
 Run the local benchmark demo:
@@ -441,15 +442,15 @@ OPENSSL_REF=latest ./scripts/sync-openssl.sh
 Use a specific upstream tag for one build:
 
 ```bash
-LIBTORRENT_REF=v2.1.2 ./scripts/release.sh 0.3.4-alpha.1
-OPENSSL_REF=3.6.5000 ./scripts/release.sh 0.3.4-alpha.1
-BOOST_VERSION=1.92.0 ./scripts/release.sh 0.3.4-alpha.1
+LIBTORRENT_REF=v2.1.3 ./scripts/release.sh 0.3.5-alpha.1
+OPENSSL_REF=4.1.1000 ./scripts/release.sh 0.3.5-alpha.1
+BOOST_VERSION=1.92.0 ./scripts/release.sh 0.3.5-alpha.1
 ```
 
 Override libtorrent and OpenSSL in one release build:
 
 ```bash
-LIBTORRENT_REF=latest OPENSSL_REF=latest ./scripts/release.sh 0.3.4-alpha.1
+LIBTORRENT_REF=latest OPENSSL_REF=latest ./scripts/release.sh 0.3.5-alpha.1
 ```
 
 ## Release Model

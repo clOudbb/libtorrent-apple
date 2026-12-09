@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.4] - 2026-12-10
+
+### Changed
+
+- Updated the native build to libtorrent 2.1.3, which fixes disk cache races and Web Seed redirect handling.
+- Updated the HTTPS tracker backend to OpenSSL-Universal 4.1.1000 (OpenSSL 4.1.1).
+- Updated the release workflow to use `actions/checkout@v7.0.1`.
+
 ## [0.3.3] - 2026-10-10
 
 ### Changed
