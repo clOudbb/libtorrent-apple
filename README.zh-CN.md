@@ -341,7 +341,7 @@ WebTorrent 已关闭，但标准 BitTorrent 能力不受影响：TCP、uTP、DHT
 
 - 仓库构建默认使用的 libtorrent upstream：`v2.1.3`
 - 仓库构建默认使用的 OpenSSL upstream：`4.1.1000`（OpenSSL 核心 `4.1.1`）
-- 仓库构建默认使用的 Boost 头文件：`1.92.0`
+- 仓库构建默认使用的 Boost 头文件：`1.93.0`
 
 `0.3.4` 产物包含 libtorrent `2.1.3`、OpenSSL-Universal `4.1.1000`（OpenSSL 核心 `4.1.1`）和 Boost 头文件 `1.92.0`。
 
@@ -443,7 +443,7 @@ OPENSSL_REF=latest ./scripts/sync-openssl.sh
 ```bash
 LIBTORRENT_REF=v2.1.3 ./scripts/release.sh 0.3.5-alpha.1
 OPENSSL_REF=4.1.1000 ./scripts/release.sh 0.3.5-alpha.1
-BOOST_VERSION=1.92.0 ./scripts/release.sh 0.3.5-alpha.1
+BOOST_VERSION=1.93.0 ./scripts/release.sh 0.3.5-alpha.1
 ```
 
 如果你想在一次 release 构建里同时追 libtorrent 和 OpenSSL 的最新版本：

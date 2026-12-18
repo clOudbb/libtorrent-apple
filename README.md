@@ -341,7 +341,7 @@ Repository native build defaults, pinned in `scripts/versions.env`:
 
 - Repository build default for libtorrent: `v2.1.3`
 - Repository build default for OpenSSL: `4.1.1000` (OpenSSL core `4.1.1`)
-- Repository build default for Boost headers: `1.92.0`
+- Repository build default for Boost headers: `1.93.0`
 
 The `0.3.4` artifact includes libtorrent `2.1.3`, OpenSSL-Universal `4.1.1000` (OpenSSL core `4.1.1`) and Boost headers `1.92.0`.
 
@@ -444,7 +444,7 @@ Use a specific upstream tag for one build:
 ```bash
 LIBTORRENT_REF=v2.1.3 ./scripts/release.sh 0.3.5-alpha.1
 OPENSSL_REF=4.1.1000 ./scripts/release.sh 0.3.5-alpha.1
-BOOST_VERSION=1.92.0 ./scripts/release.sh 0.3.5-alpha.1
+BOOST_VERSION=1.93.0 ./scripts/release.sh 0.3.5-alpha.1
 ```
 
 Override libtorrent and OpenSSL in one release build:
